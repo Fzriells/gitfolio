@@ -238,7 +238,7 @@ function summarize(user, repos, now = new Date()) {
 const initials = n => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#006d32"/><text x="50" y="63" font-size="38" font-family="sans-serif" font-weight="700" fill="#e8f0ec" text-anchor="middle">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</text></svg>`);
 
 // Fictional offline sample so the demo works without internet.
-const SAMPLE_USER = {login:'rafi-dev',name:'Rafi Pratama',bio:'Mahasiswa Informatika semester 5. Suka bikin web app dan bot Discord.',location:'Bandung',blog:'rafi.dev',company:'Universitas Contoh',followers:48,html_url:'https://github.com/rafi-dev',avatar_url:initials('Rafi Pratama')};
+const SAMPLE_USER = {login:'Fzriells',name:'Fazriel Ilham',bio:'Mahasiswa Informatika semester 5. Suka bikin web app dan bot Discord.',location:'Bandung',blog:'',company:'Universitas Contoh',followers:48,html_url:'https://github.com/Fzriells',avatar_url:initials('Fazriel Ilham')};
 const SAMPLE_REPOS = [
   {name:'sistem-absensi-qr',description:'Absensi kelas pakai QR code, dibuat dengan Laravel dan MySQL.',language:'PHP',stargazers_count:34,fork:false,pushed_at:'2026-10-12T00:00:00Z',html_url:'#'},
   {name:'kantin-online',description:'Aplikasi pesan makanan kantin kampus (React + Firebase).',language:'JavaScript',stargazers_count:21,fork:false,pushed_at:'2026-09-02T00:00:00Z',html_url:'#'},
