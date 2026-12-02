@@ -9,10 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b1210;--surface:#101916;--raise:#15211d;--line:#1f2e28;
-  --text:#e8f0ec;--muted:#86998f;--faint:#4d5f57;
-  --g0:#16211d;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;
-  --blue:#6cb6ff;--warn:#f0b849;--err:#ff7b72;
+  /* palette: Canva "Blue White Scrapbook" template */
+  --bg:#f7eee9;--surface:#ffffff;--raise:#efe6e0;--line:#e2d7cf;
+  --text:#24375e;--muted:#5e6b80;--faint:#9aa3b2;
+  /* g0-g4: activity scale, light to dark blue */
+  --g0:#e6eef4;--g1:#b3deec;--g2:#7db1d0;--g3:#5385c7;--g4:#2f5fa8;
+  --blue:#2f5fa8;--warn:#9a6400;--err:#c2412d;
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -20,7 +22,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);min-height:100vh;
-  background-image:radial-gradient(900px 500px at 85% -10%,rgba(38,166,65,.10),transparent 70%)}
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(83,133,199,.16),transparent 70%)}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--g4);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 56px}
@@ -44,14 +46,14 @@ input:focus{outline:none}
 input::placeholder{color:var(--faint)}
 button{font:600 15px var(--sans);border-radius:10px;cursor:pointer;border:0;padding:12px 20px;transition:transform .12s,background .2s}
 button:active{transform:scale(.97)}
-.primary{background:var(--g4);color:#04210f}
-.primary:hover{background:#4fe068}
+.primary{background:var(--g4);color:#fff}
+.primary:hover{background:#3b6db8}
 .primary:disabled{opacity:.6;cursor:wait}
 .quiet{background:transparent;color:var(--text);border:1px solid var(--line)}
 .quiet:hover{border-color:var(--muted)}
 .alt{margin-top:14px;font-size:14px;color:var(--muted)}
 .alt button{padding:0;background:none;color:var(--g4);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:14px}
-.msg{margin-top:18px;max-width:470px;padding:12px 16px;border-radius:12px;background:rgba(255,123,114,.08);border:1px solid rgba(255,123,114,.35);color:#ffc1bb;font-size:14px}
+.msg{margin-top:18px;max-width:470px;padding:12px 16px;border-radius:12px;background:rgba(194,65,45,.07);border:1px solid rgba(194,65,45,.35);color:#9b2c1c;font-size:14px}
 .msg button{margin-top:10px;padding:7px 14px;font-size:13px}
 
 /* Contribution graph: the signature element */
@@ -74,7 +76,7 @@ button:active{transform:scale(.97)}
 .bar{display:flex;gap:10px;align-items:center;margin:28px 0 24px}
 .bar .sp{flex:1}
 .bar button,.chip{white-space:nowrap}
-.chip{font-size:13px;padding:4px 12px;border-radius:99px;background:rgba(240,184,73,.1);color:var(--warn);border:1px solid rgba(240,184,73,.35)}
+.chip{font-size:13px;padding:4px 12px;border-radius:99px;background:rgba(242,201,76,.28);color:var(--warn);border:1px solid rgba(214,168,30,.6)}
 .head{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-bottom:32px;border-bottom:1px solid var(--line)}
 .avatar{width:120px;height:120px;border-radius:28px;object-fit:cover;background:var(--raise);border:1px solid var(--line)}
 .head h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
@@ -150,12 +152,12 @@ h3{font:600 20px/1.2 var(--display);margin:0 0 6px;letter-spacing:-.01em}
   .wrap{padding:0;max-width:none}
   *{animation:none!important}
   .head,.cols,.repo{border-color:#ddd}
-  .handle,.focus b{color:#1a7f37}
+  .handle,.focus b{color:#2f5fa8}
   .meta,.sub,.repo p,.nums span,.langs li span{color:#555}
   .repo .rmeta,.mlabels{color:#777}
   .repo a{color:#111}.repo .stars{color:#9a6700}
   .avatar{width:90px;height:90px;border-color:#ddd}
-  .cell{background:#ebedf0}.l1{background:#9be9a8}.l2{background:#40c463}.l3{background:#30a14e}.l4{background:#216e39}
+  .cell{background:#e6eef4}.l1{background:#b3deec}.l2{background:#7db1d0}.l3{background:#5385c7}.l4{background:#2f5fa8}
   .langbar{background:#eee}
   .print-only{display:inline}
   .repo{break-inside:avoid}
@@ -235,7 +237,7 @@ function summarize(user, repos, now = new Date()) {
   return { user, stars, langs, top, months, repoCount: own.length };
 }
 
-const initials = n => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#006d32"/><text x="50" y="63" font-size="38" font-family="sans-serif" font-weight="700" fill="#e8f0ec" text-anchor="middle">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</text></svg>`);
+const initials = n => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#5385c7"/><text x="50" y="63" font-size="38" font-family="sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</text></svg>`);
 
 // Fictional offline sample so the demo works without internet.
 const SAMPLE_USER = {login:'Fzriells',name:'Fazriel Ilham',bio:'Mahasiswa Informatika semester 5. Suka bikin web app dan bot Discord.',location:'Bandung',blog:'',company:'Universitas Contoh',followers:48,html_url:'https://github.com/Fzriells',avatar_url:initials('Fazriel Ilham')};
