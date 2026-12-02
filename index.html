@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitFolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1210;--surface:#101916;--raise:#15211d;--line:#1f2e28;
+  --text:#e8f0ec;--muted:#86998f;--faint:#4d5f57;
+  --g0:#16211d;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;
+  --blue:#6cb6ff;--warn:#f0b849;--err:#ff7b72;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);min-height:100vh;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(38,166,65,.10),transparent 70%)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--g4);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 20px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--display);letter-spacing:-.02em;color:var(--text);background:none;border:0;padding:0;cursor:pointer}
+.logo i{display:grid;grid-template-columns:repeat(3,6px);gap:2px}
+.logo i b{width:6px;height:6px;border-radius:1.5px;background:var(--g1)}
+.logo i b:nth-child(2),.logo i b:nth-child(4),.logo i b:nth-child(9){background:var(--g4)}
+.logo i b:nth-child(5),.logo i b:nth-child(7){background:var(--g2)}
+.top small{color:var(--muted);font-size:14px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 56px}
+.hero h1{font:800 clamp(36px,5vw,56px)/1.02 var(--display);letter-spacing:-.035em;margin:0 0 20px}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:30em;margin:0 0 32px}
+form.search{display:flex;align-items:center;max-width:470px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;transition:border-color .2s}
+form.search:focus-within{border-color:var(--g3)}
+form.search span{font:500 16px var(--mono);color:var(--faint);padding:0 2px 0 14px}
+input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:500 16px var(--mono);padding:12px 8px 12px 2px}
+input:focus{outline:none}
+input::placeholder{color:var(--faint)}
+button{font:600 15px var(--sans);border-radius:10px;cursor:pointer;border:0;padding:12px 20px;transition:transform .12s,background .2s}
+button:active{transform:scale(.97)}
+.primary{background:var(--g4);color:#04210f}
+.primary:hover{background:#4fe068}
+.primary:disabled{opacity:.6;cursor:wait}
+.quiet{background:transparent;color:var(--text);border:1px solid var(--line)}
+.quiet:hover{border-color:var(--muted)}
+.alt{margin-top:14px;font-size:14px;color:var(--muted)}
+.alt button{padding:0;background:none;color:var(--g4);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.msg{margin-top:18px;max-width:470px;padding:12px 16px;border-radius:12px;background:rgba(255,123,114,.08);border:1px solid rgba(255,123,114,.35);color:#ffc1bb;font-size:14px}
+.msg button{margin-top:10px;padding:7px 14px;font-size:13px}
+
+/* Contribution graph: the signature element */
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 16px}
+.graph .cells{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px}
+.cell{aspect-ratio:1;border-radius:3px;background:var(--g0)}
+.l1{background:var(--g1)}.l2{background:var(--g2)}.l3{background:var(--g3)}.l4{background:var(--g4)}
+.graph .cells .cell{animation:grow .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--c) * 28ms + var(--r) * 12ms)}
+@keyframes grow{from{transform:scale(.2);opacity:0}}
+.graph footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:4px;align-items:center}
+.legend .cell{width:11px}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding-top:32px}
+.how h2{font:600 18px/1.3 var(--display);margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.how h2 em{font:500 13px var(--mono);font-style:normal;color:var(--g4)}
+.how p{margin:0;color:var(--muted);font-size:15px}
+
+/* Portfolio */
+.bar{display:flex;gap:10px;align-items:center;margin:28px 0 24px}
+.bar .sp{flex:1}
+.bar button,.chip{white-space:nowrap}
+.chip{font-size:13px;padding:4px 12px;border-radius:99px;background:rgba(240,184,73,.1);color:var(--warn);border:1px solid rgba(240,184,73,.35)}
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.avatar{width:120px;height:120px;border-radius:28px;object-fit:cover;background:var(--raise);border:1px solid var(--line)}
+.head h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
+.handle{font:500 15px var(--mono);color:var(--g4);margin-top:6px}
+.bio{margin:12px 0 10px;max-width:38em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14px}
+.focus{margin-top:14px;font-size:15px}
+.focus b{color:var(--g4);font-weight:600}
+.nums{display:flex;gap:30px;text-align:right}
+.nums b{display:block;font:800 36px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nums span{color:var(--muted);font-size:13px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:32px 0;border-bottom:1px solid var(--line)}
+h3{font:600 20px/1.2 var(--display);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.langbar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--g0)}
+.langbar i{display:block;height:100%;transform-origin:left;animation:fill .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fill{from{transform:scaleX(0)}}
+.langs{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:14px}
+.langs li{display:flex;align-items:center;gap:8px}
+.langs li span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.months .cell{border-radius:5px}
+.mlabels{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:6px;font-size:11px;color:var(--faint);text-align:center}
+
+.repos{padding-top:32px}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.repo{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.repo a{font:500 16px var(--mono);color:var(--text);word-break:break-word}
+.repo a:hover{color:var(--g4);text-decoration:none}
+.repo .stars{font:600 15px var(--display);color:var(--warn);text-align:right;white-space:nowrap}
+.repo p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+.repo .rmeta{grid-column:1/-1;display:flex;gap:16px;font-size:13px;color:var(--faint);align-items:center}
+.repo .rmeta span{display:flex;align-items:center;gap:6px}
+.repo:first-child,.repo:nth-child(2){padding-top:0}
+.empty{color:var(--muted)}
+.print-only{display:none}
+
+/* Skeleton while loading */
+.skel{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:22px;max-width:470px}
+.skel .cell{animation:pulse 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * 40ms)}
+@keyframes pulse{50%{background:var(--g2)}}
+
+.foot{margin-top:56px;color:var(--faint);font-size:13px}
+[hidden]{display:none!important}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding:44px 0 40px;gap:36px}
+  .head{grid-template-columns:auto 1fr}
+  .nums{grid-column:1/-1;justify-content:flex-start;text-align:left}
+  .cols,.rgrid{grid-template-columns:1fr}
+  .repo:nth-child(2){padding-top:18px}
+  .how{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:520px){
+  .avatar{width:84px;height:84px;border-radius:20px}
+  form.search{flex-wrap:wrap}
+  form.search .primary{width:100%}
+  .langs{grid-template-columns:1fr}
+  .bar{flex-wrap:wrap}
+  .bar .sp{display:none}
+  .bar .primary{width:100%;order:3}
+  .head{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* CV: print / Save as PDF */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#111;font-size:11.5px}
+  .noprint,.top,#home,.foot{display:none!important}
+  .wrap{padding:0;max-width:none}
+  *{animation:none!important}
+  .head,.cols,.repo{border-color:#ddd}
+  .handle,.focus b{color:#1a7f37}
+  .meta,.sub,.repo p,.nums span,.langs li span{color:#555}
+  .repo .rmeta,.mlabels{color:#777}
+  .repo a{color:#111}.repo .stars{color:#9a6700}
+  .avatar{width:90px;height:90px;border-color:#ddd}
+  .cell{background:#ebedf0}.l1{background:#9be9a8}.l2{background:#40c463}.l3{background:#30a14e}.l4{background:#216e39}
+  .langbar{background:#eee}
+  .print-only{display:inline}
+  .repo{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="logo" id="logo" aria-label="GitFolio, kembali ke beranda"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>GitFolio</button>
+    <small>Portofolio otomatis dari GitHub</small>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div>
+        <h1>Projek kamu bagus. Saatnya recruiter melihatnya.</h1>
+        <p class="lead">Ketik username GitHub kamu. GitFolio membaca repo publikmu dan menyusunnya jadi portofolio dan CV yang siap dilampirkan ke lamaran magang.</p>
+        <form class="search" id="form">
+          <span aria-hidden="true">github.com/</span>
+          <input id="user" placeholder="username" autocomplete="off" spellcheck="false" aria-label="Username GitHub" required>
+          <button class="primary" id="go" type="submit">Buat portofolio</button>
+        </form>
+        <div class="alt">Sedang offline? <button type="button" id="sample">Lihat contoh portofolio</button></div>
+        <div class="skel" id="skel" hidden aria-label="Memuat data"></div>
+        <div class="msg" id="msg" role="alert" hidden></div>
+      </div>
+      <figure class="graph" aria-hidden="true" style="margin:0">
+        <div class="cells" id="hero-cells"></div>
+        <footer><span>Setiap kotak adalah kerja kerasmu</span><span class="legend">Sedikit <i class="cell"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> Banyak</span></footer>
+      </figure>
+    </section>
+    <section class="how">
+      <div><h2><em>1</em>Ketik username</h2><p>Tanpa daftar akun dan tanpa password.</p></div>
+      <div><h2><em>2</em>Repo dibaca otomatis</h2><p>Bahasa yang kamu kuasai, projek terbaik, dan aktivitasmu setahun terakhir.</p></div>
+      <div><h2><em>3</em>Bagikan atau unduh CV</h2><p>Kirim halamannya ke recruiter, atau simpan CV sebagai PDF.</p></div>
+    </section>
+  </main>
+
+  <main id="porto" hidden>
+    <div class="bar noprint">
+      <button class="quiet" id="back">Cari username lain</button>
+      <span class="chip" id="sampleChip" hidden>Data contoh</span>
+      <span class="sp"></span>
+      <button class="primary" id="cv">Unduh CV (PDF)</button>
+    </div>
+    <div id="out"></div>
+  </main>
+
+  <p class="foot">GitFolio, demo tugas kuliah. Data diambil dari GitHub API publik.</p>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => (n ?? 0).toLocaleString('id-ID');
+const COLORS = {JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Java:'#b07219','C#':'#178600','C++':'#f34b7d',C:'#a8b9cc',PHP:'#7a86b8',Go:'#00ADD8',Rust:'#dea584',Kotlin:'#A97BFF',Dart:'#00B4AB',HTML:'#e34c26',CSS:'#8a63d2',Shell:'#89e051',Ruby:'#cc342d',Swift:'#F05138',Vue:'#41b883',OpenSCAD:'#e5cd45'};
+const color = l => COLORS[l] || '#86998f';
+const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+// Pure logic: raw GitHub API data -> portfolio numbers.
+function summarize(user, repos, now = new Date()) {
+  const own = repos.filter(r => !r.fork);
+  const stars = own.reduce((n, r) => n + r.stargazers_count, 0);
+  const count = {};
+  own.forEach(r => { if (r.language) count[r.language] = (count[r.language] || 0) + 1; });
+  const total = Object.values(count).reduce((a, b) => a + b, 0);
+  const langs = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 6)
+    .map(([name, n]) => ({ name, pct: Math.round(n / total * 100) }));
+  const top = [...own].sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at)).slice(0, 6);
+  // Repos last pushed in each of the past 12 months (oldest first).
+  const months = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1);
+    return { label: MONTHS[d.getMonth()], y: d.getFullYear(), m: d.getMonth(), n: 0 };
+  });
+  own.forEach(r => { const d = new Date(r.pushed_at); const b = months.find(x => x.y === d.getFullYear() && x.m === d.getMonth()); if (b) b.n++; });
+  return { user, stars, langs, top, months, repoCount: own.length };
+}
+
+const initials = n => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#006d32"/><text x="50" y="63" font-size="38" font-family="sans-serif" font-weight="700" fill="#e8f0ec" text-anchor="middle">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</text></svg>`);
+
+// Fictional offline sample so the demo works without internet.
+const SAMPLE_USER = {login:'rafi-dev',name:'Rafi Pratama',bio:'Mahasiswa Informatika semester 5. Suka bikin web app dan bot Discord.',location:'Bandung',blog:'rafi.dev',company:'Universitas Contoh',followers:48,html_url:'https://github.com/rafi-dev',avatar_url:initials('Rafi Pratama')};
+const SAMPLE_REPOS = [
+  {name:'sistem-absensi-qr',description:'Absensi kelas pakai QR code, dibuat dengan Laravel dan MySQL.',language:'PHP',stargazers_count:34,fork:false,pushed_at:'2026-10-12T00:00:00Z',html_url:'#'},
+  {name:'kantin-online',description:'Aplikasi pesan makanan kantin kampus (React + Firebase).',language:'JavaScript',stargazers_count:21,fork:false,pushed_at:'2026-09-02T00:00:00Z',html_url:'#'},
+  {name:'deteksi-sampah-cnn',description:'Klasifikasi jenis sampah dengan CNN, akurasi 91%.',language:'Python',stargazers_count:17,fork:false,pushed_at:'2026-06-20T00:00:00Z',html_url:'#'},
+  {name:'bot-jadwal-kuliah',description:'Bot Discord pengingat jadwal kuliah dan deadline tugas.',language:'TypeScript',stargazers_count:12,fork:false,pushed_at:'2026-11-01T00:00:00Z',html_url:'#'},
+  {name:'perpus-mobile',description:'Aplikasi katalog perpustakaan berbasis Flutter.',language:'Dart',stargazers_count:8,fork:false,pushed_at:'2026-04-15T00:00:00Z',html_url:'#'},
+  {name:'portfolio-lama',description:'Website portofolio pertama, HTML dan CSS murni.',language:'HTML',stargazers_count:3,fork:false,pushed_at:'2025-12-01T00:00:00Z',html_url:'#'},
+  {name:'api-toko-buku',description:'REST API toko buku dengan Express.',language:'JavaScript',stargazers_count:5,fork:false,pushed_at:'2026-03-03T00:00:00Z',html_url:'#'},
+  {name:'awesome-list',description:'Fork, tidak dihitung.',language:'Markdown',stargazers_count:999,fork:true,pushed_at:'2026-01-01T00:00:00Z',html_url:'#'}
+];
+
+// Self-check of summarize() on the sample data.
+(() => {
+  const s = summarize(SAMPLE_USER, SAMPLE_REPOS, new Date(2026, 11, 2));
+  console.assert(s.repoCount === 7, 'forks excluded');
+  console.assert(s.stars === 100, 'star total');
+  console.assert(s.top[0].name === 'sistem-absensi-qr' && s.top.length === 6, 'top repos');
+  console.assert(s.langs[0].name === 'JavaScript' && s.langs[0].pct === 29, 'language share');
+  console.assert(s.months.length === 12 && s.months[11].label === 'Des' && s.months[10].n === 1 && s.months.reduce((a, b) => a + b.n, 0) === 6, 'monthly activity: Dec 2025 push falls outside window');
+})();
+
+// Hero graph: deterministic pseudo-random levels, denser toward the right (growth story).
+(() => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cols = 26, html = [];
+  for (let c = 0; c < cols; c++) for (let r = 0; r < 7; r++) {
+    const p = rnd() * (0.35 + c / cols);
+    const l = p > .9 ? 4 : p > .65 ? 3 : p > .42 ? 2 : p > .25 ? 1 : 0;
+    html.push(`<i class="cell${l ? ' l' + l : ''}" style="--c:${c};--r:${r}"></i>`);
+  }
+  $('#hero-cells').innerHTML = html.join('');
+  $('#skel').innerHTML = Array.from({ length: 26 }, (_, i) => `<i class="cell" style="--i:${i}"></i>`).join('');
+})();
+
+async function fetchGitHub(login) {
+  const base = 'https://api.github.com/users/' + encodeURIComponent(login);
+  let u, r;
+  try { [u, r] = await Promise.all([fetch(base), fetch(base + '/repos?per_page=100&sort=pushed')]); }
+  catch { throw new Error('net'); }
+  if (u.status === 404) throw new Error('notfound');
+  if (u.status === 403 || r.status === 403 || u.status === 429) throw new Error('limit');
+  if (!u.ok || !r.ok) throw new Error('net');
+  return summarize(await u.json(), await r.json());
+}
+
+function countUp(el) {
+  const end = +el.dataset.n, t0 = performance.now(), dur = 900;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches) { el.textContent = num(end); return; }
+  const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = num(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function render(d, isSample) {
+  const u = d.user, name = u.name || u.login;
+  const blog = u.blog ? (/^https?:\/\//i.test(u.blog) ? u.blog : 'https://' + u.blog) : '';
+  const fmt = iso => { const t = new Date(iso); return MONTHS[t.getMonth()] + ' ' + t.getFullYear(); };
+  const maxM = Math.max(1, ...d.months.map(m => m.n));
+  const level = n => n === 0 ? '' : ' l' + Math.max(1, Math.ceil(n / maxM * 4));
+  const activeMonths = d.months.filter(m => m.n).length;
+  const focus = d.langs.slice(0, 2).map(l => `<b>${esc(l.name)}</b>`).join(' dan ');
+  $('#out').innerHTML = `
+    <section class="head">
+      <img class="avatar" src="${esc(u.avatar_url)}" alt="Foto profil ${esc(name)}" onerror="this.onerror=null;this.src='${initials(name)}'">
+      <div>
+        <h1>${esc(name)}</h1>
+        <div class="handle">@${esc(u.login)}<span class="print-only" style="color:#555"> &nbsp;${esc(u.html_url)}</span></div>
+        ${u.bio ? `<p class="bio">${esc(u.bio)}</p>` : ''}
+        <div class="meta">
+          ${u.location ? `<span>${esc(u.location)}</span>` : ''}
+          ${u.company ? `<span>${esc(u.company)}</span>` : ''}
+          ${blog ? `<a href="${esc(blog)}" target="_blank" rel="noopener">${esc(u.blog)}</a>` : ''}
+          <a class="noprint" href="${esc(u.html_url)}" target="_blank" rel="noopener">Profil GitHub</a>
+        </div>
+        ${focus ? `<div class="focus">Paling banyak menulis ${focus}.</div>` : ''}
+      </div>
+      <div class="nums">
+        <div><b data-n="${d.repoCount}">0</b><span>repo</span></div>
+        <div><b data-n="${d.stars}">0</b><span>bintang</span></div>
+        <div><b data-n="${u.followers ?? 0}">0</b><span>followers</span></div>
+      </div>
+    </section>
+    <section class="cols">
+      <div>
+        <h3>Bahasa yang dikuasai</h3>
+        <p class="sub">Dihitung dari bahasa utama setiap repo.</p>
+        ${d.langs.length ? `<div class="langbar">${d.langs.map((l, i) => `<i style="width:${l.pct}%;background:${color(l.name)};animation-delay:${i * 80}ms"></i>`).join('')}</div>
+        <ul class="langs">${d.langs.map(l => `<li><i class="dot" style="background:${color(l.name)}"></i>${esc(l.name)}<span>${l.pct}%</span></li>`).join('')}</ul>`
+        : '<p class="empty">Repo publik belum punya bahasa yang terdeteksi.</p>'}
+      </div>
+      <div>
+        <h3>Aktivitas 12 bulan terakhir</h3>
+        <p class="sub">${activeMonths ? `Aktif di ${activeMonths} dari 12 bulan, dilihat dari update terakhir tiap repo.` : 'Belum ada repo yang diupdate setahun terakhir.'}</p>
+        <div class="months">${d.months.map(m => `<i class="cell${level(m.n)}" title="${m.label} ${m.y}: ${m.n} repo"></i>`).join('')}</div>
+        <div class="mlabels">${d.months.map(m => `<span>${m.label}</span>`).join('')}</div>
+      </div>
+    </section>
+    <section class="repos">
+      <h3>Projek unggulan</h3>
+      <p class="sub">Dipilih otomatis berdasarkan bintang dan update terakhir.</p>
+      ${d.top.length ? `<div class="rgrid">${d.top.map(r => `
+        <article class="repo">
+          <a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+          <span class="stars" aria-label="${num(r.stargazers_count)} bintang">★ ${num(r.stargazers_count)}</span>
+          <p>${esc(r.description || 'Belum ada deskripsi.')}</p>
+          <div class="rmeta">${r.language ? `<span><i class="dot" style="background:${color(r.language)}"></i>${esc(r.language)}</span>` : ''}<span>Update ${fmt(r.pushed_at)}</span></div>
+        </article>`).join('')}</div>` : '<p class="empty">Belum ada repo publik. Push projek pertamamu, lalu coba lagi.</p>'}
+    </section>`;
+  $('#sampleChip').hidden = !isSample;
+  $('#home').hidden = true;
+  $('#porto').hidden = false;
+  document.title = name + ' | GitFolio';
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.nums b').forEach(countUp);
+}
+
+const ERR = {
+  notfound: 'Username ini tidak ada di GitHub. Periksa ejaannya lalu coba lagi.',
+  limit: 'GitHub membatasi 60 permintaan per jam tanpa login. Coba lagi beberapa menit lagi, atau lihat contoh portofolio.',
+  net: 'GitHub tidak bisa dihubungi. Periksa koneksi internet, atau lihat contoh portofolio.'
+};
+function showError(code) {
+  $('#msg').innerHTML = esc(ERR[code] || ERR.net) + (code !== 'notfound' ? '<br><button class="quiet" type="button" onclick="useSample()">Lihat contoh portofolio</button>' : '');
+  $('#msg').hidden = false;
+}
+function useSample() { $('#msg').hidden = true; render(summarize(SAMPLE_USER, SAMPLE_REPOS), true); }
+function goHome() { $('#porto').hidden = true; $('#home').hidden = false; document.title = 'GitFolio'; $('#user').focus(); }
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const login = $('#user').value.trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
+  $('#msg').hidden = true;
+  if (!/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(login)) { $('#msg').textContent = 'Username GitHub hanya berisi huruf, angka, dan tanda minus.'; $('#msg').hidden = false; return; }
+  const btn = $('#go'); btn.disabled = true; btn.textContent = 'Membaca repo...'; $('#skel').hidden = false;
+  try { render(await fetchGitHub(login), false); }
+  catch (err) { showError(err.message); }
+  finally { btn.disabled = false; btn.textContent = 'Buat portofolio'; $('#skel').hidden = true; }
+});
+$('#sample').addEventListener('click', useSample);
+$('#back').addEventListener('click', goHome);
+$('#logo').addEventListener('click', goHome);
+$('#cv').addEventListener('click', () => {
+  const t = document.title; document.title = 'CV ' + ($('#out h1')?.textContent || 'GitFolio');
+  window.print(); document.title = t;
+});
+</script>
+</body>
+</html>
